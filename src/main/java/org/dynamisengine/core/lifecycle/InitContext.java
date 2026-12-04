@@ -1,31 +1,42 @@
 package org.dynamisengine.core.lifecycle;
 
+import java.util.Map;
 import java.util.Objects;
 import org.dynamisengine.core.config.DynamisConfig;
 
 /**
- * Immutable initialization data for a subsystem.
+ * Configuration and services made available to subsystems during initialization. The orchestrator
+ * registers each service under the interface its consumers use.
  *
- * @param config runtime configuration for subsystem initialization
+ * @param config runtime configuration
+ * @param services interface-to-instance bindings for this world
  */
-public record InitContext(DynamisConfig config) {
-
-  /**
-   * Creates an initialization context.
-   *
-   * @param config runtime configuration
-   * @return init context
-   */
+public record InitContext(DynamisConfig config, Map<Class<?>, Object> services) {
+  /** Creates an initialization context without world services. */
   public static InitContext of(DynamisConfig config) {
-    return new InitContext(config);
+    return new InitContext(config, Map.of());
+  }
+
+  /** Validates and snapshots the service bindings. */
+  public InitContext {
+    Objects.requireNonNull(config, "config must not be null");
+    services = Map.copyOf(services);
+    services.forEach(Class::cast);
   }
 
   /**
-   * Validates initialization context values.
+   * Returns the instance registered under the requested interface.
    *
-   * @param config runtime configuration
+   * @param type registered service interface
+   * @param <T> service type
+   * @return registered instance
+   * @throws IllegalArgumentException when the world has no such binding
    */
-  public InitContext {
-    Objects.requireNonNull(config, "config must not be null");
+  public <T> T service(Class<T> type) {
+    Object value = services.get(type);
+    if (value == null) {
+      throw new IllegalArgumentException("Missing world service " + type.getName());
+    }
+    return type.cast(value);
   }
 }

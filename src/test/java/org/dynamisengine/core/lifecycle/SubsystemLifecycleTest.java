@@ -65,6 +65,11 @@ class SubsystemLifecycleTest {
           public void tick(TickContext ctx) {}
 
           @Override
+          public SubsystemHealth health() {
+            return SubsystemHealth.absent(subsystemName());
+          }
+
+          @Override
           public void shutdown() {}
         };
 
