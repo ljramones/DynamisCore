@@ -17,9 +17,9 @@ class PluginContractTest {
     var states =
         List.of("CREATED", "INITIALIZING", "RUNNING", "PAUSED", "FAULTED", "STOPPING", "STOPPED");
     assertEquals(
-        states, java.util.Arrays.stream(WorldEngineState.values()).map(Enum::name).toList());
+        states, java.util.Arrays.stream(EngineState.values()).map(Enum::name).toList());
     for (var name : states) {
-      var state = WorldEngineState.valueOf(name);
+      var state = EngineState.valueOf(name);
       var telemetry = new EngineTelemetry(state, 0, 0, 0, 0, 0, 0, 0);
       assertSame(state, telemetry.state());
     }
@@ -41,7 +41,7 @@ class PluginContractTest {
 
   @Test
   void snapshotKeepsHealthCountsTimingAndTypedDetail() {
-    var engine = new EngineTelemetry(WorldEngineState.RUNNING, 3L, 0.5, 5, 4, 6, 10, 100);
+    var engine = new EngineTelemetry(EngineState.RUNNING, 3L, 0.5, 5, 4, 6, 10, 100);
     var health = SubsystemHealth.healthy("Input", 3L);
     var detail = SubsystemTelemetry.of(health, 42);
     var snapshot = new WorldTelemetrySnapshot(engine, Map.of("Input", detail), null);

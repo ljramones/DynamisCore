@@ -1,11 +1,11 @@
 package org.dynamisengine.core.lifecycle;
 
 /**
- * Lifecycle state of the WorldEngine facade.
+ * Application-visible lifecycle state of the engine.
  *
- * <p>Reflects what the game developer experiences, not internal subsystem choreography.
+ * <p>The engine publishes these states through its lifecycle telemetry.
  */
-public enum WorldEngineState {
+public enum EngineState {
   /** Builder constructed, nothing started. */
   CREATED,
   /** Subsystems starting, bootstrapper running. */
