@@ -13,7 +13,7 @@ package org.dynamisengine.core.lifecycle;
  * @param tickRate configured tick rate in Hz
  */
 public record EngineTelemetry(
-    WorldEngineState state,
+    EngineState state,
     long tick,
     double uptimeSeconds,
     double lastTickDurationMs,
