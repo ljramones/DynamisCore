@@ -6,11 +6,25 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import org.dynamisengine.core.config.DynamisConfig;
 import org.junit.jupiter.api.Test;
 
 class PluginContractTest {
+  @Test
+  void lifecycleStatesRoundTripThroughEngineTelemetry() {
+    var states =
+        List.of("CREATED", "INITIALIZING", "RUNNING", "PAUSED", "FAULTED", "STOPPING", "STOPPED");
+    assertEquals(
+        states, java.util.Arrays.stream(WorldEngineState.values()).map(Enum::name).toList());
+    for (var name : states) {
+      var state = WorldEngineState.valueOf(name);
+      var telemetry = new EngineTelemetry(state, 0, 0, 0, 0, 0, 0, 0);
+      assertSame(state, telemetry.state());
+    }
+  }
+
   @Test
   void initializationRetainsTypedServicesWithoutRetainingTheMutableMap() {
     Runnable service = () -> {};
